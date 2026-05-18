@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>春韵 - 数字展销平台首页</title>
+    <link rel="stylesheet" href="lab5-css/lab5-01-014-index.css">
+</head>
+<body>
+    <div class="login-wrap" id="loginWrap">
+        <div class="login-mask" onclick="closeLogin()"></div>
+        <div class="login-box">
+            <div class="login-panel" id="loginPanel">
+                <h3>账号登录</h3>
+                <div class="input-item">
+                    <label>用户名</label>
+                    <input type="text" id="l_username" placeholder="请输入用户名">
+                </div>
+                <div class="input-item">
+                    <label>密码</label>
+                    <input type="password" id="l_pwd" placeholder="请输入登录密码">
+                </div>
+                <button class="login-btn" onclick="userLogin()">立即登录</button>
+                <p id="loginMsg" class="msg"></p>
+                <p class="form-tip">
+                    还没有账号？<span class="change-btn" onclick="showReg()">立即注册</span>
+                </p>
+                <span class="close-btn" onclick="closeLogin()">×</span>
+            </div>
+
+            <div class="reg-panel" id="regPanel">
+                <h3>账号注册</h3>
+                <div class="input-item">
+                    <label>设置用户名</label>
+                    <input type="text" id="r_username" placeholder="请设置账号">
+                </div>
+                <div class="input-item">
+                    <label>设置密码</label>
+                    <input type="password" id="r_pwd" placeholder="设置6位以上密码">
+                </div>
+                <div class="input-item">
+                    <label>确认密码</label>
+                    <input type="password" id="r_pwd2" placeholder="再次输入密码">
+                </div>
+                <button class="login-btn" onclick="userRegister()">完成注册</button>
+                <p id="regMsg" class="msg"></p>
+                <p class="form-tip">
+                    已有账号？<span class="change-btn" onclick="showLogin()">返回登录</span>
+                </p>
+                <span class="close-btn" onclick="closeLogin()">×</span>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="container header-box">  
+            <div class="logo">
+                <img src="lab5-images/logo.png" alt="春韵图书Logo">
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#">首页</a></li>
+                    <li><a href="#">图书分类</a></li>
+                    <li><a href="#">热门推荐</a></li>
+                    <li><a href="#">新书上市</a></li>
+                    <li><a href="#">关于我们</a></li>
+                </ul>
+            </nav>
+
+            <div class="auth-area">
+                <button class="auth-btn login-header" onclick="openLogin()">登录</button>
+                <button class="auth-btn secondary" onclick="openLogin();showReg()">注册</button>
+                <button class="icon-btn search-btn" title="搜索">🔍</button>
+                <button class="icon-btn cart-btn" title="购物车">🛒</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="main-wrapper">
+            <aside class="left-bar">
+                <h3>图书分类</h3>
+                <ul>
+                    <li><a href="#">文学小说</a></li>
+                    <li><a href="#">历史传记</a></li>
+                    <li><a href="#">哲学心理</a></li>
+                    <li><a href="#">社会科学</a></li>
+                    <li><a href="#">艺术设计</a></li>
+                </ul>
+            </aside>
+
+            <section class="center-bar">
+                <div class="book-showcase">
+                    <h3>图书展示区</h3>
+                    <div class="carousel">
+                        <div class="book-row">
+                            <div class="book-item">
+                                <img src="lab5-images/活着.webp" alt="活着">
+                                <p>《活着》</p>
+                            </div>
+                            <div class="book-item">
+                                <img src="lab5-images/病隙碎笔.webp" alt="病隙碎笔">
+                                <p>《病隙碎笔》</p>
+                            </div>
+                            <div class="book-item">
+                                <img src="lab5-images/窄门.jpg" alt="窄门">
+                                <p>《窄门》</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-grid">
+                        <div class="book-card">
+                            <div class="card-inner">
+                                <div class="card-front">
+                                    <img src="lab5-images/活着.webp" alt="活着">
+                                    <div class="card-title">《活着》</div>
+                                </div>
+                                <div class="card-back">
+                                    <span class="badge">热销</span>
+                                    <div class="book-info">
+                                        <p>价格：¥39.00</p>
+                                        <p>评分：★★★★★</p>
+                                        <p>简介：余华代表作，以主人公徐福贵的一生为线索，串联内战、大跃进、文革等时代浪潮，讲述他接连失去所有亲人，最终与一头老牛相依为命的故事。在苦难的叙事中，剖析生命的韧性与存在的本质，展现命运的无常与生活的重量。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="book-card">
+                            <div class="card-inner">
+                                <div class="card-front">
+                                    <img src="lab5-images/病隙碎笔.webp" alt="病隙碎笔">
+                                    <div class="card-title">《病隙碎笔》</div>
+                                </div>
+                                <div class="card-back">
+                                    <span class="badge">新入</span>
+                                    <div class="book-info">
+                                        <p>价格：¥46.00</p>
+                                        <p>评分：★★★★★</p>
+                                        <p>简介：史铁生在尿毒症透析的四年病隙中写成的哲思散文集，全书243则随笔，从自身病痛与残疾体验出发，探讨命运、生死、信仰、爱情等根本人生命题。文字幽默旷达，以质朴通俗的语言传递对生命的深刻洞察，是一部兼具自愈力量与启发意义的心灵笔记。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="book-card">
+                            <div class="card-inner">
+                                <div class="card-front">
+                                    <img src="lab5-images/窄门.jpg" alt="窄门">
+                                    <div class="card-title">《窄门》</div>
+                                </div>
+                                <div class="card-back">
+                                    <span class="badge">推荐</span>
+                                    <div class="book-info">
+                                        <p>价格：¥52.00</p>
+                                        <p>评分：★★★★☆</p>
+                                        <p>简介：安德烈·纪德的代表作，以“窄门”（出自圣经“引到永生，那门是窄的，路是小的”）为隐喻，讲述主人公杰罗姆对爱人阿莉莎近乎偏执的精神爱恋。在宗教信仰与世俗情感的拉扯中，剖析极致精神追求下的人性困境，探讨爱与自由、信仰与幸福的复杂关系。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hot-recommend">
+                    <h3>热门推荐</h3>
+                    <div class="hot-ring" id="hotRing">
+                        <div class="book-ring">
+                            <div class="ring-item" style="--i:0">
+                                <img src="lab5-images/克林索尔的最后夏天.png" alt="克林索尔的最后夏天">
+                                <p>《克林索尔的最后夏天》</p>
+                            </div>
+                            <div class="ring-item" style="--i:1">
+                                <img src="lab5-images/X.jpg" alt="嫌疑人X的献身">
+                                <p>《嫌疑人X的献身》</p>
+                            </div>
+                            <div class="ring-item" style="--i:2">
+                                <img src="lab5-images/张居正大传.jpg" alt="张居正大传">
+                                <p>《张居正大传》</p>
+                            </div>
+                            <div class="ring-item" style="--i:3">
+                                <img src="lab5-images/活着.webp" alt="活着">
+                                <p>《活着》</p>
+                            </div>
+                            <div class="ring-item" style="--i:4">
+                                <img src="lab5-images/病隙碎笔.webp" alt="病隙碎笔">
+                                <p>《病隙碎笔》</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="new-book">
+                    <h3>新书上市</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>书名</th>
+                                <th>作者</th>
+                                <th>价格</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>《你当像鸟飞往你的山》</td>
+                                <td>塔拉·韦斯特弗</td>
+                                <td>¥59.00</td>
+                            </tr>
+                            <tr>
+                                <td>《明朝那些事儿》</td>
+                                <td>当年明月</td>
+                                <td>¥45.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="page-footer">
+        <div class="footer-content">
+            <div class="brand-info">
+                <h4>春韵图书</h4>
+                <p>沉浸式阅读体验，3D动效点亮每一次浏览。</p>
+            </div>
+            <ul class="social-icons">
+                <li><a href="#" class="social-icon">📘</a></li>
+                <li><a href="#" class="social-icon">🐦</a></li>
+                <li><a href="#" class="social-icon">💬</a></li>
+                <li><a href="#" class="social-icon">🔗</a></li>
+            </ul>
+        </div>
+        <div class="footer-copy">© 2026 春韵图书 版权所有 · 阅读让生活更立体</div>
+    </footer>
+
+    <script>
+        let loginWrap = document.getElementById('loginWrap');
+        let loginPanel = document.getElementById('loginPanel');
+        let regPanel = document.getElementById('regPanel');
+        loginWrap.style.display = 'none';
+
+        function openLogin(){
+            loginWrap.style.display = 'block';
+            showLogin();
+        }
+        function closeLogin(){
+            loginWrap.style.display = 'none';
+        }
+        function showLogin(){
+            loginPanel.style.display = 'block';
+            regPanel.style.display = 'none';
+            document.getElementById('loginMsg').innerHTML = '';
+            document.getElementById('regMsg').innerHTML = '';
+        }
+        function showReg(){
+            loginPanel.style.display = 'none';
+            regPanel.style.display = 'block';
+            document.getElementById('loginMsg').innerHTML = '';
+            document.getElementById('regMsg').innerHTML = '';
+        }
+        function userRegister(){
+            let uname = document.getElementById('r_username').value.trim();
+            let pwd = document.getElementById('r_pwd').value.trim();
+            let pwd2 = document.getElementById('r_pwd2').value.trim();
+
+            if(!uname || !pwd){
+                document.getElementById('regMsg').innerHTML = '用户名和密码不能为空！';
+                return;
+            }
+            if(pwd !== pwd2){
+                document.getElementById('regMsg').innerHTML = '两次输入的密码不一致！';
+                return;
+            }
+
+            let userList = JSON.parse(localStorage.getItem('bookUser')) || [];
+            let hasUser = userList.find(item=>item.username === uname);
+            if(hasUser){
+                document.getElementById('regMsg').innerHTML = '该用户名已注册，请直接登录！';
+                return;
+            }
+
+            userList.push({username:uname,password:pwd});
+            localStorage.setItem('bookUser',JSON.stringify(userList));
+            document.getElementById('regMsg').innerHTML = '🎉 注册成功！请返回登录';
+            showLogin();
+        }
+
+        function userLogin(){
+            let uname = document.getElementById('l_username').value.trim();
+            let pwd = document.getElementById('l_pwd').value.trim();
+            let userList = JSON.parse(localStorage.getItem('bookUser')) || [];
+
+            let loginOk = userList.find(item=>item.username === uname && item.password === pwd);
+            if(loginOk){
+                document.getElementById('loginMsg').innerHTML = '✅ 登录成功，欢迎回来：'+uname;
+                setTimeout(() => {
+                    closeLogin();
+                }, 1000);
+            }else{
+                document.getElementById('loginMsg').innerHTML = '❌ 用户名或密码错误，请检查！';
+            }
+        }
+
+        const hotRing = document.getElementById('hotRing');
+        let ringDragging = false;
+        let ringStartX = 0;
+        let ringRotation = 0;
+
+        if (hotRing) {
+            hotRing.addEventListener('pointerdown', (event) => {
+                ringDragging = true;
+                ringStartX = event.clientX;
+                hotRing.setPointerCapture(event.pointerId);
+            });
+
+            hotRing.addEventListener('pointermove', (event) => {
+                if (!ringDragging) return;
+                const deltaX = event.clientX - ringStartX;
+                ringRotation += deltaX * 0.35;
+                hotRing.style.setProperty('--ring-rotate', ringRotation + 'deg');
+                ringStartX = event.clientX;
+            });
+
+            hotRing.addEventListener('pointerup', () => {
+                ringDragging = false;
+            });
+            hotRing.addEventListener('pointerleave', () => {
+                ringDragging = false;
+            });
+            hotRing.addEventListener('pointercancel', () => {
+                ringDragging = false;
+            });
+        }
+    </script>
+    <div id="ad-slot">
+        <a href="#" class="ad-link">广告位：春韵特惠，点击了解</a>
+    </div>
+</body>
+</html>
